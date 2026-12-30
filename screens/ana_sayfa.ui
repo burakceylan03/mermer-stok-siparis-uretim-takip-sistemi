@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AnaSayfa</class>
+ <widget class="QMainWindow" name="AnaSayfa">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1180</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>650</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Mermer Stok, Sipariş ve Üretim Takip Sistemi</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow, QWidget#merkezWidget {
+    background-color: #f3f4f6;
+    color: #20262e;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+}
+QFrame#baslikCercevesi {
+    background-color: #263746;
+    border-radius: 10px;
+}
+QLabel#etiketAnaBaslik {
+    color: #ffffff;
+    font-size: 19pt;
+    font-weight: 700;
+}
+QFrame#menuCercevesi, QFrame#summaryFrame, QFrame#sonIslemlerCercevesi, QFrame#grafiklerCercevesi {
+    background-color: #ffffff;
+    border: 1px solid #dfe3e8;
+    border-radius: 10px;
+}
+QLabel#etiketMenuBaslik, QLabel#etiketGenelDurumBaslik, QLabel#etiketSonIslemlerBaslik, QLabel#etiketGrafikBaslik {
+    color: #263746;
+    font-size: 13pt;
+    font-weight: 700;
+}
+QPushButton#dugmeAnaSayfa, QPushButton#dugmeStokDepo, QPushButton#dugmeMusteriSiparis, QPushButton#dugmeUretimTakibi {
+    background-color: #eef1f4;
+    color: #263746;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 10px;
+    text-align: left;
+    font-size: 10.5pt;
+}
+QPushButton#dugmeAnaSayfa {
+    background-color: #263746;
+    color: #ffffff;
+    font-weight: 700;
+}
+QPushButton#dugmeStokDepo:hover, QPushButton#dugmeMusteriSiparis:hover, QPushButton#dugmeUretimTakibi:hover {
+    background-color: #dfe5ea;
+}
+QFrame#kartToplamMermer, QFrame#kartKritikStok, QFrame#kartBekleyenSiparis {
+    background-color: #ffffff;
+    border: 1px solid #dfe3e8;
+    border-radius: 9px;
+}
+QLabel.metricCaption {
+    color: #687582;
+    font-size: 9.5pt;
+}
+QLabel.metricValue {
+    color: #263746;
+    font-size: 23pt;
+    font-weight: 700;
+}
+QLabel.placeholderText {
+    color: #8a949e;
+    font-size: 10pt;
+}
+QFrame.chartPlaceholder {
+    background-color: #f8f9fa;
+    border: 1px dashed #c8d0d8;
+    border-radius: 7px;
+}
+QStatusBar {
+    background-color: #ffffff;
+    color: #687582;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="merkezWidget">
+   <layout class="QVBoxLayout" name="mainVerticalLayout">
+    <property name="spacing">
+     <number>14</number>
+    </property>
+    <property name="leftMargin">
+     <number>18</number>
+    </property>
+    <property name="topMargin">
+     <number>18</number>
+    </property>
+    <property name="rightMargin">
+     <number>18</number>
+    </property>
+    <property name="bottomMargin">
+     <number>14</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="baslikCercevesi">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>82</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>82</height>
+       </size>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Raised</enum>
+      </property>
+      <layout class="QHBoxLayout" name="headerLayout">
+       <property name="leftMargin">
+        <number>22</number>
+       </property>
+       <property name="rightMargin">
+        <number>22</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="etiketAnaBaslik">
+         <property name="text">
+          <string>MERMER STOK, SİPARİŞ VE ÜRETİM TAKİP SİSTEMİ | ANA SAYFA</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="contentHorizontalLayout">
+      <property name="spacing">
+       <number>14</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="menuCercevesi">
+        <property name="minimumSize">
+         <size>
+          <width>205</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>205</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <layout class="QVBoxLayout" name="menuVerticalLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>14</number>
+         </property>
+         <property name="topMargin">
+          <number>18</number>
+         </property>
+         <property name="rightMargin">
+          <number>14</number>
+         </property>
+         <property name="bottomMargin">
+          <number>14</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="etiketMenuBaslik">
+           <property name="text">
+            <string>ANA MENÜ</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="menuTopSpacer">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>12</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="dugmeAnaSayfa">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>48</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Ana Sayfa</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="dugmeStokDepo">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>48</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Stok ve Depo</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="dugmeMusteriSiparis">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>48</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Müşteri ve Sipariş</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="dugmeUretimTakibi">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>48</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Üretim Takibi</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="menuBottomSpacer">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>260</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="dashboardVerticalLayout">
+        <property name="spacing">
+         <number>14</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="etiketGenelDurumBaslik">
+          <property name="text">
+           <string>GENEL DURUM</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="metricsHorizontalLayout">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="kartToplamMermer">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>118</height>
+             </size>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="totalCardLayout">
+             <property name="leftMargin">
+              <number>16</number>
+             </property>
+             <property name="topMargin">
+              <number>12</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="etiketToplamMermerBaslik">
+               <property name="text">
+                <string>Toplam mermer çeşidi</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: #687582; font-size: 10pt;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="etiketToplamMermerDeger">
+               <property name="text">
+                <string></string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: #263746; font-size: 25pt; font-weight: bold;</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="kartKritikStok">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>118</height>
+             </size>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="criticalCardLayout">
+             <property name="leftMargin">
+              <number>16</number>
+             </property>
+             <property name="topMargin">
+              <number>12</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="etiketKritikStokBaslik">
+               <property name="text">
+                <string>Kritik stoktaki ürün</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: #687582; font-size: 10pt;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="etiketKritikStokDeger">
+               <property name="text">
+                <string></string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: #b7791f; font-size: 25pt; font-weight: bold;</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="kartBekleyenSiparis">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>118</height>
+             </size>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="pendingCardLayout">
+             <property name="leftMargin">
+              <number>16</number>
+             </property>
+             <property name="topMargin">
+              <number>12</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="etiketBekleyenSiparisBaslik">
+               <property name="text">
+                <string>Bekleyen sipariş</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: #687582; font-size: 10pt;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="etiketBekleyenSiparisDeger">
+               <property name="text">
+                <string></string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: #263746; font-size: 25pt; font-weight: bold;</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="bottomHorizontalLayout">
+          <property name="spacing">
+           <number>14</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="sonIslemlerCercevesi">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>300</height>
+             </size>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="recentVerticalLayout">
+             <property name="leftMargin">
+              <number>16</number>
+             </property>
+             <property name="topMargin">
+              <number>16</number>
+             </property>
+             <property name="rightMargin">
+              <number>16</number>
+             </property>
+             <property name="bottomMargin">
+              <number>16</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="etiketSonIslemlerBaslik">
+               <property name="text">
+                <string>SON İŞLEMLER</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="etiketSonIslemlerAciklama">
+               <property name="text">
+                <string>Son eklenen mermer kayıtları ve siparişler</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: #687582; font-size: 10pt;</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="recentSpacer">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>120</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLabel" name="etiketSonIslemlerBilgi">
+               <property name="text">
+                <string>Son işlemler burada listelenecek.</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: #8a949e; font-size: 9pt;</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="grafiklerCercevesi">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>300</height>
+             </size>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="chartVerticalLayout">
+             <property name="leftMargin">
+              <number>16</number>
+             </property>
+             <property name="topMargin">
+              <number>16</number>
+             </property>
+             <property name="rightMargin">
+              <number>16</number>
+             </property>
+             <property name="bottomMargin">
+              <number>16</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="etiketGrafikBaslik">
+               <property name="text">
+                <string>STOK VE SİPARİŞ ÖZETİ</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="chartPlaceholderLayout">
+               <property name="spacing">
+                <number>10</number>
+               </property>
+               <item>
+                <widget class="QFrame" name="stokGrafigiAlani">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>190</height>
+                  </size>
+                 </property>
+                 <property name="frameShape">
+                  <enum>QFrame::StyledPanel</enum>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">background-color: #f8f9fa; border: 1px dashed #c8d0d8; border-radius: 7px;</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="stockChartLayout">
+                  <item>
+                   <widget class="QLabel" name="etiketStokGrafigi">
+                    <property name="text">
+                     <string>Stok grafiği</string>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignCenter</set>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">color: #687582; font-weight: 600;</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QFrame" name="siparisGrafigiAlani">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>190</height>
+                  </size>
+                 </property>
+                 <property name="frameShape">
+                  <enum>QFrame::StyledPanel</enum>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">background-color: #f8f9fa; border: 1px dashed #c8d0d8; border-radius: 7px;</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="orderChartLayout">
+                  <item>
+                   <widget class="QLabel" name="etiketSiparisGrafigi">
+                    <property name="text">
+                     <string>Sipariş durumları grafiği</string>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignCenter</set>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">color: #687582; font-weight: 600;</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="durumCubugu"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>UretimTakibi</class>
+ <widget class="QMainWindow" name="UretimTakibi">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1180</width><height>760</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>1050</width><height>680</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>Mermer Stok, Sipariş ve Üretim Takip Sistemi - Üretim Takibi</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow { background-color: #F3F5F7; }
+QWidget#merkezWidget { background-color: #F3F5F7; }
+QLabel { color: #263746; }
+QGroupBox { background-color: #FFFFFF; border: 1px solid #D9DFE5; border-radius: 8px; margin-top: 12px; padding: 12px; font-weight: bold; color: #263746; }
+QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 5px; }
+QLineEdit, QComboBox { background-color: #FFFFFF; border: 1px solid #CBD3DA; border-radius: 5px; padding: 7px; min-height: 22px; color: #263746; }
+QLineEdit:focus, QComboBox:focus { border: 1px solid #607D8B; }
+QPushButton { background-color: #E7ECF0; color: #263746; border: 1px solid #D3DAE1; border-radius: 5px; padding: 8px 14px; min-height: 22px; font-weight: bold; }
+QPushButton:hover { background-color: #DCE4EA; }
+QPushButton#dugmeAsamaGuncelle { background-color: #263746; color: #FFFFFF; border: 1px solid #263746; }
+QPushButton#dugmeAsamaGuncelle:hover { background-color: #354B5E; }
+QTableWidget { background-color: #FFFFFF; alternate-background-color: #F7F9FB; border: 1px solid #D9DFE5; border-radius: 6px; gridline-color: #E5E9ED; selection-background-color: #DCE7EF; selection-color: #263746; }
+QHeaderView::section { background-color: #E8EDF1; color: #263746; padding: 8px; border: none; font-weight: bold; }
+QStatusBar { background-color: #E8EDF1; color: #263746; }</string>
+  </property>
+  <widget class="QWidget" name="merkezWidget">
+   <layout class="QVBoxLayout" name="anaDikeyDuzen">
+    <property name="leftMargin"><number>18</number></property>
+    <property name="topMargin"><number>16</number></property>
+    <property name="rightMargin"><number>18</number></property>
+    <property name="bottomMargin"><number>14</number></property>
+    <property name="spacing"><number>12</number></property>
+    <item>
+     <widget class="QLabel" name="etiketSayfaBaslik">
+      <property name="text"><string>ÜRETİM TAKİBİ</string></property>
+      <property name="styleSheet"><string notr="true">font-size: 20pt; font-weight: 700; color: #263746; padding: 4px;</string></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="etiketSayfaAciklama">
+      <property name="text"><string>Siparişlerin üretim aşamalarını görüntüleyin ve güncelleyin.</string></property>
+      <property name="styleSheet"><string notr="true">font-size: 10pt; color: #66727E; padding-left: 5px;</string></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="aramaGrubu">
+      <property name="title"><string>Sipariş Arama</string></property>
+      <layout class="QHBoxLayout" name="aramaYatayDuzen">
+       <item>
+        <widget class="QLabel" name="etiketSiparisArama">
+         <property name="text"><string>Sipariş No / Müşteri</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="girdiSiparisArama">
+         <property name="placeholderText"><string>Sipariş numarası veya müşteri adı</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="dugmeAra">
+         <property name="text"><string>ARA</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="dugmeAramayiTemizle">
+         <property name="text"><string>ARAMAYI TEMİZLE</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="siparisListesiGrubu">
+      <property name="title"><string>Sipariş ve Üretim Listesi</string></property>
+      <layout class="QVBoxLayout" name="siparisListesiDuzen">
+       <item>
+        <widget class="QTableWidget" name="tabloUretim">
+         <property name="minimumSize"><size><width>0</width><height>300</height></size></property>
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+         <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+         <property name="columnCount"><number>5</number></property>
+         <property name="rowCount"><number>0</number></property>
+         <column><property name="text"><string>Sipariş No</string></property></column>
+         <column><property name="text"><string>Müşteri</string></property></column>
+         <column><property name="text"><string>Ürün</string></property></column>
+         <column><property name="text"><string>Sipariş Durumu</string></property></column>
+         <column><property name="text"><string>Üretim Aşaması</string></property></column>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="etiketListeBilgisi">
+         <property name="text"><string>Görüntülenecek sipariş bulunamadı.</string></property>
+         <property name="styleSheet"><string notr="true">color: #66727E; font-weight: normal; padding: 3px;</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="seciliSiparisGrubu">
+      <property name="title"><string>Seçili Siparişin Üretim Bilgileri</string></property>
+      <layout class="QGridLayout" name="seciliSiparisDuzen">
+       <property name="horizontalSpacing"><number>14</number></property>
+       <property name="verticalSpacing"><number>12</number></property>
+       <item row="0" column="0">
+        <widget class="QLabel" name="etiketSeciliSiparis">
+         <property name="text"><string>Seçili Sipariş</string></property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLabel" name="etiketSeciliSiparisDeger">
+         <property name="text"><string/></property>
+         <property name="minimumSize"><size><width>180</width><height>28</height></size></property>
+         <property name="styleSheet"><string notr="true">background-color: #F7F9FB; border: 1px solid #E1E6EB; border-radius: 4px; padding: 5px; font-weight: normal;</string></property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QLabel" name="etiketMevcutAsama">
+         <property name="text"><string>Mevcut Aşama</string></property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QLabel" name="etiketMevcutAsamaDeger">
+         <property name="text"><string/></property>
+         <property name="minimumSize"><size><width>180</width><height>28</height></size></property>
+         <property name="styleSheet"><string notr="true">background-color: #F7F9FB; border: 1px solid #E1E6EB; border-radius: 4px; padding: 5px; font-weight: normal;</string></property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="etiketYeniAsama">
+         <property name="text"><string>Yeni Üretim Aşaması</string></property>
+        </widget>
+       </item>
+       <item row="1" column="1" colspan="3">
+        <widget class="QComboBox" name="secimYeniAsama">
+         <item><property name="text"><string>Hazırlık</string></property></item>
+         <item><property name="text"><string>Kesim</string></property></item>
+         <item><property name="text"><string>İşleme</string></property></item>
+         <item><property name="text"><string>Parlatma</string></property></item>
+         <item><property name="text"><string>Kalite Kontrol</string></property></item>
+         <item><property name="text"><string>Tamamlandı</string></property></item>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QPushButton" name="dugmeAsamaGuncelle">
+         <property name="text"><string>AŞAMAYI GÜNCELLE</string></property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="QPushButton" name="dugmeAsamaGecmisi">
+         <property name="text"><string>AŞAMA GEÇMİŞİ</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="durumCubugu"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

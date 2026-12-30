@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>StokDepo</class>
+ <widget class="QMainWindow" name="StokDepo">
+  <property name="windowTitle">
+   <string>Mermer Stok, Sipariş ve Üretim Takip Sistemi - Stok ve Depo</string>
+  </property>
+  <property name="minimumSize">
+   <size><width>1050</width><height>700</height></size>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow, QWidget#merkezWidget { background-color: #F4F6F8; }
+QLabel { color: #263746; }
+QGroupBox { background-color: #FFFFFF; border: 1px solid #DCE2E8; border-radius: 8px; margin-top: 12px; padding: 12px 10px 10px 10px; font-weight: bold; color: #263746; }
+QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 5px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { background-color: #FFFFFF; border: 1px solid #CBD3DC; border-radius: 5px; padding: 7px; min-height: 20px; color: #263746; }
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus { border: 1px solid #607D8B; }
+QPushButton { background-color: #E7ECF0; border: 1px solid #D3DAE1; border-radius: 5px; padding: 8px 14px; color: #263746; font-weight: bold; min-height: 22px; }
+QPushButton:hover { background-color: #DCE4EA; }
+QPushButton#dugmeMermerEkle, QPushButton#dugmeKaydet { background-color: #263746; color: #FFFFFF; border: 1px solid #263746; }
+QPushButton#dugmeMermerEkle:hover, QPushButton#dugmeKaydet:hover { background-color: #344B5D; }
+QPushButton#dugmeSil { color: #9B2C2C; }
+QTableWidget { background-color: #FFFFFF; alternate-background-color: #F7F9FB; border: 1px solid #DCE2E8; border-radius: 6px; gridline-color: #E5E9ED; selection-background-color: #DCE7EF; selection-color: #263746; }
+QHeaderView::section { background-color: #E9EEF2; color: #263746; border: none; border-bottom: 1px solid #D5DDE4; padding: 8px; font-weight: bold; }
+   </string>
+  </property>
+  <widget class="QWidget" name="merkezWidget">
+   <layout class="QVBoxLayout" name="verticalLayoutRoot">
+    <property name="leftMargin"><number>20</number></property>
+    <property name="topMargin"><number>18</number></property>
+    <property name="rightMargin"><number>20</number></property>
+    <property name="bottomMargin"><number>16</number></property>
+    <property name="spacing"><number>12</number></property>
+    <item>
+     <layout class="QHBoxLayout" name="headerLayout">
+      <item>
+       <layout class="QVBoxLayout" name="titleLayout">
+        <item>
+         <widget class="QLabel" name="etiketSayfaBaslik">
+          <property name="text"><string>STOK VE DEPO YÖNETİMİ</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 22pt; font-weight: bold; color: #263746;</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="etiketSayfaAciklama">
+          <property name="text"><string>Mermer ürünlerini, stok miktarlarını ve depo bilgilerini yönetin.</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 10pt; color: #687785;</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="headerSpacer">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="dugmeStokKontrol">
+        <property name="text"><string>Stok Kontrolü</string></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="aramaGrubu">
+      <property name="title"><string>Arama ve Filtreleme</string></property>
+      <layout class="QGridLayout" name="gridSearch">
+       <property name="horizontalSpacing"><number>10</number></property>
+       <property name="verticalSpacing"><number>8</number></property>
+       <item row="0" column="0">
+        <widget class="QLabel" name="etiketMermerAdiAra"><property name="text"><string>Mermer adı</string></property></widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="girdiMermerAdiAra"><property name="placeholderText"><string>Mermer adına göre ara</string></property></widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QLabel" name="etiketUrunTuruAra"><property name="text"><string>Ürün türü</string></property></widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QLineEdit" name="girdiUrunTuruAra"><property name="placeholderText"><string>Ürün türüne göre filtrele</string></property></widget>
+       </item>
+       <item row="0" column="4">
+        <widget class="QLabel" name="etiketRenkAra"><property name="text"><string>Renk</string></property></widget>
+       </item>
+       <item row="0" column="5">
+        <widget class="QLineEdit" name="girdiRenkAra"><property name="placeholderText"><string>Renge göre filtrele</string></property></widget>
+       </item>
+       <item row="0" column="6">
+        <widget class="QPushButton" name="dugmeAra"><property name="text"><string>Ara</string></property></widget>
+       </item>
+       <item row="0" column="7">
+        <widget class="QPushButton" name="dugmeFiltreTemizle"><property name="text"><string>Temizle</string></property></widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="actionsLayout">
+      <item>
+       <widget class="QPushButton" name="dugmeMermerEkle"><property name="text"><string>+ Mermer Ekle</string></property></widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="dugmeGuncelle"><property name="text"><string>Güncelle</string></property></widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="dugmeSil"><property name="text"><string>Sil</string></property></widget>
+      </item>
+      <item>
+       <spacer name="actionsSpacer">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="etiketSecimBilgisi">
+        <property name="text"><string>İşlem yapmak için tablodan bir ürün seçin.</string></property>
+        <property name="styleSheet"><string notr="true">color: #687785; font-size: 9pt;</string></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="tabloGrubu">
+      <property name="title"><string>Mermer Stok Listesi</string></property>
+      <layout class="QVBoxLayout" name="verticalLayoutTable">
+       <item>
+        <widget class="QTableWidget" name="tabloMermerler">
+         <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+         <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+         <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <property name="rowCount"><number>0</number></property>
+         <property name="columnCount"><number>9</number></property>
+         <column><property name="text"><string>Ürün Kodu</string></property></column>
+         <column><property name="text"><string>Mermer Adı / Türü</string></property></column>
+         <column><property name="text"><string>Renk</string></property></column>
+         <column><property name="text"><string>Kalınlık</string></property></column>
+         <column><property name="text"><string>Ölçü</string></property></column>
+         <column><property name="text"><string>Stok Miktarı (m²)</string></property></column>
+         <column><property name="text"><string>Kritik Stok (m²)</string></property></column>
+         <column><property name="text"><string>Birim Fiyat (m²)</string></property></column>
+         <column><property name="text"><string>Depo</string></property></column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="formGrubu">
+      <property name="title"><string>Mermer Bilgileri</string></property>
+      <layout class="QGridLayout" name="gridForm">
+       <property name="horizontalSpacing"><number>10</number></property>
+       <property name="verticalSpacing"><number>8</number></property>
+       <item row="0" column="0"><widget class="QLabel" name="etiketUrunKodu"><property name="text"><string>Ürün Kodu</string></property></widget></item>
+       <item row="0" column="1"><widget class="QLineEdit" name="girdiUrunKodu"><property name="placeholderText"><string>Ürün kodu</string></property></widget></item>
+       <item row="0" column="2"><widget class="QLabel" name="etiketMermerAdi"><property name="text"><string>Mermer Adı</string></property></widget></item>
+       <item row="0" column="3"><widget class="QLineEdit" name="girdiMermerAdi"><property name="placeholderText"><string>Mermer adı</string></property></widget></item>
+       <item row="0" column="4"><widget class="QLabel" name="etiketUrunTuru"><property name="text"><string>Ürün Türü</string></property></widget></item>
+       <item row="0" column="5"><widget class="QLineEdit" name="girdiUrunTuru"><property name="placeholderText"><string>Ürün türü</string></property></widget></item>
+       <item row="1" column="0"><widget class="QLabel" name="etiketRenk"><property name="text"><string>Renk</string></property></widget></item>
+       <item row="1" column="1"><widget class="QLineEdit" name="girdiRenk"><property name="placeholderText"><string>Renk</string></property></widget></item>
+       <item row="1" column="2"><widget class="QLabel" name="etiketKalinlik"><property name="text"><string>Kalınlık</string></property></widget></item>
+       <item row="1" column="3"><widget class="QLineEdit" name="girdiKalinlik"><property name="placeholderText"><string>Kalınlık</string></property></widget></item>
+       <item row="1" column="4"><widget class="QLabel" name="etiketOlcu"><property name="text"><string>Ölçü</string></property></widget></item>
+       <item row="1" column="5"><widget class="QLineEdit" name="girdiOlcu"><property name="placeholderText"><string>Uzunluk × genişlik</string></property></widget></item>
+       <item row="2" column="0"><widget class="QLabel" name="etiketStokMiktari"><property name="text"><string>Stok Miktarı (m²)</string></property></widget></item>
+       <item row="2" column="1"><widget class="QLineEdit" name="girdiStokMiktari"><property name="placeholderText"><string>Stok miktarı (m²)</string></property></widget></item>
+       <item row="2" column="2"><widget class="QLabel" name="etiketKritikStok"><property name="text"><string>Kritik Stok (m²)</string></property></widget></item>
+       <item row="2" column="3"><widget class="QLineEdit" name="girdiKritikStok"><property name="placeholderText"><string>Kritik stok seviyesi (m²)</string></property></widget></item>
+       <item row="2" column="4"><widget class="QLabel" name="etiketBirimFiyat"><property name="text"><string>Birim Fiyat (m²)</string></property></widget></item>
+       <item row="2" column="5"><widget class="QLineEdit" name="girdiBirimFiyat"><property name="placeholderText"><string>Metrekare birim fiyatı</string></property></widget></item>
+       <item row="3" column="0"><widget class="QLabel" name="etiketDepoKonumu"><property name="text"><string>Depo Konumu</string></property></widget></item>
+       <item row="3" column="1" colspan="2"><widget class="QLineEdit" name="girdiDepoKonumu"><property name="placeholderText"><string>Depo konumu</string></property></widget></item>
+       <item row="3" column="3" colspan="3">
+        <layout class="QHBoxLayout" name="formButtonsLayout">
+         <item><widget class="QPushButton" name="dugmeKaydet"><property name="text"><string>Kaydet</string></property></widget></item>
+         <item><widget class="QPushButton" name="dugmeFormTemizle"><property name="text"><string>Formu Temizle</string></property></widget></item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="durumCubugu"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,18 @@
+# Sanal ortam
+.venv/
+venv/
+
+# Python geçici dosyaları
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE dosyaları
+.idea/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# Gizli ayarlar
+.env
